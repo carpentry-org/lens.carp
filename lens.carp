@@ -72,7 +72,11 @@
     (doc for
       "Creates a prism for an array element at a given index. Usage: `(Prism.Array.for 0)`.")
     (defmacro for [idx]
-      `(Prism.init (fn [a] (Array.nth a %idx)) (fn [a b] (Array.aset a %idx b)))))
+      `(Prism.init (fn [a] (Array.nth a %idx))
+                   (fn [a b]
+                     (if (and (>= %idx 0) (< %idx (Array.length &a)))
+                       (Array.aset a %idx b)
+                       a)))))
 
   (defmodule Map
     (doc for

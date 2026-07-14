@@ -197,6 +197,18 @@
       &(Prism.set &com data @"Bob")
       "Array.for and Map.for compose to set into nested collections"))
 
+  (let [p-idx (Prism.Array.for 5)]
+    (assert-equal test
+      &[1 2 3]
+      &(Prism.set &p-idx [1 2 3] 9)
+      "Prism.Array.for set at an out-of-range index leaves the array unchanged"))
+
+  (let [p-idx (Prism.Array.for 1)]
+    (assert-equal test
+      &[1 9 3]
+      &(Prism.set &p-idx [1 2 3] 9)
+      "Prism.Array.for set at an in-range index replaces the element"))
+
   (let [l-items (Lens.for Holder items)
         p-idx (Prism.Array.for 0)
         p-key (Prism.Map.for "missing")
